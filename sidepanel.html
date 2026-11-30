@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>DeepSeek 实时助手</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <svg class="svg-sprite" aria-hidden="true">
+    <symbol id="icon-logo" viewBox="0 0 32 32">
+      <path fill="currentColor" d="M9 7.5h14A5.5 5.5 0 0 1 28.5 13v5A5.5 5.5 0 0 1 23 23.5h-6.9l-4.7 3.45c-.72.53-1.73.02-1.73-.87V23.5H9A5.5 5.5 0 0 1 3.5 18v-5A5.5 5.5 0 0 1 9 7.5Z"/>
+      <circle cx="11" cy="15.5" r="1.55" fill="#4d6bfe"/>
+      <circle cx="16" cy="15.5" r="1.55" fill="#4d6bfe"/>
+      <circle cx="21" cy="15.5" r="1.55" fill="#4d6bfe"/>
+    </symbol>
+    <symbol id="icon-plus" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <path d="M12 5v14M5 12h14"/>
+      </g>
+    </symbol>
+    <symbol id="icon-compose" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 20h9"/>
+        <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+      </g>
+    </symbol>
+    <symbol id="icon-settings" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <path d="M4 7h9M18 7h2M4 17h2M11 17h9"/>
+        <circle cx="15" cy="7" r="2.2"/>
+        <circle cx="8" cy="17" r="2.2"/>
+      </g>
+    </symbol>
+    <symbol id="icon-chevron" viewBox="0 0 24 24">
+      <path d="m7 10 5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-send" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m21 3-7.5 18-3.2-7.3L3 10.5Z"/>
+        <path d="M21 3 10.3 13.7"/>
+      </g>
+    </symbol>
+    <symbol id="icon-stop" viewBox="0 0 24 24">
+      <rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/>
+    </symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24">
+      <path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-eye" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/>
+        <circle cx="12" cy="12" r="3"/>
+      </g>
+    </symbol>
+    <symbol id="icon-eye-off" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 3l18 18"/>
+        <path d="M10.6 6.1A9.8 9.8 0 0 1 12 6c6 0 9.5 6 9.5 6a16.4 16.4 0 0 1-2.2 2.9M6.2 6.2C3.9 7.8 2.5 12 2.5 12S6 18 12 18a9.7 9.7 0 0 0 3.8-.8"/>
+        <path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>
+      </g>
+    </symbol>
+    <symbol id="icon-copy" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="8" y="8" width="12" height="12" rx="2"/>
+        <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>
+      </g>
+    </symbol>
+    <symbol id="icon-refresh" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 11a8 8 0 1 0-2.3 6.3"/>
+        <path d="M20 4v7h-7"/>
+      </g>
+    </symbol>
+    <symbol id="icon-page" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/>
+        <path d="M14 3v5h5M9 13h6M9 17h4"/>
+      </g>
+    </symbol>
+    <symbol id="icon-image" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="4" width="18" height="16" rx="2"/>
+        <circle cx="8.5" cy="9.5" r="1.5"/>
+        <path d="m4 17 5-5 4 4 2-2 5 5"/>
+      </g>
+    </symbol>
+    <symbol id="icon-scan" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/>
+        <path d="m8.3 12 2.3 2.3 5.1-5.2"/>
+      </g>
+    </symbol>
+    <symbol id="icon-spark" viewBox="0 0 24 24">
+      <path d="M12 2.8c.45 4.86 2.34 6.75 7.2 7.2-4.86.45-6.75 2.34-7.2 7.2-.45-4.86-2.34-6.75-7.2-7.2 4.86-.45 6.75-2.34 7.2-7.2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      <path d="M19 16c.16 1.7.8 2.34 2.5 2.5-1.7.16-2.34.8-2.5 2.5-.16-1.7-.8-2.34-2.5-2.5 1.7-.16 2.34-.8 2.5-2.5Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24">
+      <path d="M8 5.4v13.2L19 12 8 5.4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-arrow-down" viewBox="0 0 24 24">
+      <path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-arrow-up-right" viewBox="0 0 24 24">
+      <path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="m8 12 2.6 2.6L16.5 8.7"/>
+      </g>
+    </symbol>
+    <symbol id="icon-alert" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M10.3 3.7 2.6 17a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 3.7a2 2 0 0 0-3.4 0Z"/>
+        <path d="M12 9v4M12 17h.01"/>
+      </g>
+    </symbol>
+    <symbol id="icon-key" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="8" cy="15" r="4"/>
+        <path d="m11 12 9-9M16 7l3 3M14 9l2 2"/>
+      </g>
+    </symbol>
+    <symbol id="icon-shield" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3 4.5 6v5.2c0 4.6 3.2 8.1 7.5 9.8 4.3-1.7 7.5-5.2 7.5-9.8V6Z"/>
+        <path d="m9 12 2 2 4-4"/>
+      </g>
+    </symbol>
+    <symbol id="icon-quote" viewBox="0 0 24 24">
+      <path d="M7.5 6C4.9 7.3 3.5 9.6 3.5 12.7V18h6v-6H6.2c.2-1.7 1-2.9 2.7-3.7Zm10 0c-2.6 1.3-4 3.6-4 6.7V18h6v-6h-3.3c.2-1.7 1-2.9 2.7-3.7Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="icon-code" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 4l-4 16"/>
+      </g>
+    </symbol>
+    <symbol id="icon-pen" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 20h9"/>
+        <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+      </g>
+    </symbol>
+  </svg>
+
+  <div id="app" class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg class="icon"><use href="#icon-logo"></use></svg>
+        </div>
+        <div class="brand-copy">
+          <div class="brand-line">
+            <span class="brand-name">DeepSeek</span>
+            <span class="brand-badge">实时助手</span>
+          </div>
+          <button type="button" id="connectionBtn" class="connection" title="打开 API 设置">
+            <span id="connectionDot" class="status-dot"></span>
+            <span id="connectionText">未配置 API Key</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="model-picker" title="选择模型">
+          <select id="modelSelect" aria-label="选择 DeepSeek 模型">
+            <option value="deepseek-flash">Flash</option>
+            <option value="deepseek-v4-pro">V4 Pro</option>
+          </select>
+          <svg class="icon"><use href="#icon-chevron"></use></svg>
+        </div>
+        <button type="button" id="newChatBtn" class="icon-button" title="新对话" aria-label="新对话">
+          <svg class="icon"><use href="#icon-compose"></use></svg>
+        </button>
+        <button type="button" id="settingsBtn" class="icon-button" title="设置" aria-label="打开设置">
+          <svg class="icon"><use href="#icon-settings"></use></svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="chatScroll" class="chat-scroll">
+      <section id="welcome" class="welcome" aria-label="欢迎">
+        <div class="welcome-visual" aria-hidden="true">
+          <span class="orb-halo"></span>
+          <div class="orb">
+            <svg class="icon"><use href="#icon-logo"></use></svg>
+          </div>
+        </div>
+        <p class="eyebrow">DEEPSEEK · LIVE</p>
+        <h1>把问题，交给 <span class="gradient-text">DeepSeek</span>。</h1>
+        <p class="welcome-copy">实时流式回答。可以让它解释概念、调试代码，或总结你正在浏览的网页。</p>
+
+        <div id="setupBanner" class="setup-banner" hidden>
+          <div class="setup-icon" aria-hidden="true">
+            <svg class="icon"><use href="#icon-key"></use></svg>
+          </div>
+          <div class="setup-copy">
+            <strong>还没有连接 DeepSeek</strong>
+            <span>填入 API Key 后即可开始对话</span>
+          </div>
+          <button type="button" id="setupBtn" class="setup-action">去配置</button>
+        </div>
+
+        <div class="starter-grid">
+          <button type="button" class="starter-card" data-prompt="用生活中的例子解释一下：为什么天空是蓝色的？">
+            <span class="starter-icon"><svg class="icon"><use href="#icon-spark"></use></svg></span>
+            <span class="starter-copy">
+              <strong>解释一个概念</strong>
+              <small>把复杂知识讲得通俗易懂</small>
+            </span>
+            <svg class="icon starter-arrow"><use href="#icon-arrow-up-right"></use></svg>
+          </button>
+          <button type="button" class="starter-card" data-prompt="用 JavaScript 写一个带取消功能的 debounce 函数，并解释它的使用场景。">
+            <span class="starter-icon"><svg class="icon"><use href="#icon-code"></use></svg></span>
+            <span class="starter-copy">
+              <strong>帮我写代码</strong>
+              <small>实现功能，并解释关键思路</small>
+            </span>
+            <svg class="icon starter-arrow"><use href="#icon-arrow-up-right"></use></svg>
+          </button>
+          <button type="button" class="starter-card" data-prompt="请帮我润色下面这段话，让表达更简洁、专业：&#10;&#10;">
+            <span class="starter-icon"><svg class="icon"><use href="#icon-pen"></use></svg></span>
+            <span class="starter-copy">
+              <strong>润色一段文字</strong>
+              <small>改写措辞，让表达更有说服力</small>
+            </span>
+            <svg class="icon starter-arrow"><use href="#icon-arrow-up-right"></use></svg>
+          </button>
+        </div>
+      </section>
+
+      <section id="messages" class="messages" role="log" aria-label="对话记录"></section>
+    </main>
+
+    <footer class="composer-area">
+      <button type="button" id="scrollBottomBtn" class="scroll-bottom" title="回到底部" aria-label="回到底部" hidden>
+        <svg class="icon"><use href="#icon-arrow-down"></use></svg>
+      </button>
+
+      <div class="composer-shell">
+        <div id="contextChip" class="context-chip" hidden>
+          <span class="context-icon" aria-hidden="true"><svg class="icon"><use href="#icon-page"></use></svg></span>
+          <span class="context-copy">
+            <strong id="contextTitle">网页上下文</strong>
+            <span id="contextMeta"></span>
+          </span>
+          <button type="button" id="removeContextBtn" class="context-remove" title="移除网页上下文" aria-label="移除网页上下文">
+            <svg class="icon"><use href="#icon-close"></use></svg>
+          </button>
+        </div>
+
+        <div id="imagePreview" class="image-preview" role="group" aria-label="待发送图片" hidden></div>
+
+        <form id="composerForm" class="composer">
+          <textarea id="promptInput" rows="1" placeholder="给 DeepSeek 发消息…" aria-label="消息内容" spellcheck="true"></textarea>
+          <div class="composer-toolbar">
+            <div class="composer-tools">
+              <button type="button" id="pageContextBtn" class="tool-chip" title="读取当前网页作为上下文">
+                <svg class="icon"><use href="#icon-page"></use></svg>
+                <span>当前页面</span>
+              </button>
+              <button type="button" id="imageBtn" class="tool-chip" title="添加图片（需模型支持视觉输入）">
+                <svg class="icon"><use href="#icon-image"></use></svg>
+                <span>图片</span>
+              </button>
+              <button type="button" id="quizBtn" class="tool-chip quiz-chip" title="识别页面题目并生成答案">
+                <svg class="icon"><use href="#icon-scan"></use></svg>
+                <span>识别并答题</span>
+              </button>
+              <button type="button" id="quizAutoBtn" class="tool-chip quiz-chip quiz-auto-chip" title="自动识别、填入并进入下一题（不会自动提交）">
+                <svg class="icon"><use href="#icon-play"></use></svg>
+                <span>自动答题</span>
+              </button>
+              <button type="button" id="thinkingBtn" class="tool-chip thinking-chip" aria-pressed="true" title="开启或关闭深度思考">
+                <svg class="icon"><use href="#icon-spark"></use></svg>
+                <span>深度思考</span>
+              </button>
+            </div>
+            <div class="send-area">
+              <span id="streamingLabel" class="streaming-label" hidden>
+                <span class="thinking-dots"><i></i><i></i><i></i></span>
+                <span>生成中</span>
+              </span>
+              <button type="button" id="stopBtn" class="stop-button" title="停止生成" aria-label="停止生成" hidden>
+                <svg class="icon"><use href="#icon-stop"></use></svg>
+              </button>
+              <button type="submit" id="sendBtn" class="send-button" title="发送" aria-label="发送" disabled>
+                <svg class="icon"><use href="#icon-send"></use></svg>
+              </button>
+            </div>
+          </div>
+        </form>
+        <input id="imageInput" type="file" accept="image/*" multiple hidden>
+
+        <div class="composer-hint">
+          <span>Enter 发送 · Shift + Enter 换行</span>
+          <span class="privacy-hint"><svg class="icon"><use href="#icon-shield"></use></svg>密钥仅存本机</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <template id="userMessageTemplate">
+    <article class="message message-user">
+      <div class="user-stack">
+        <div class="user-bubble">
+          <div class="user-images" hidden></div>
+          <div class="user-text"></div>
+          <div class="user-context" hidden>
+            <svg class="icon"><use href="#icon-page"></use></svg>
+            <span class="user-context-text"></span>
+          </div>
+        </div>
+        <div class="user-actions">
+          <button type="button" class="text-action" data-action="copy" title="复制消息">
+            <svg class="icon"><use href="#icon-copy"></use></svg>复制
+          </button>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <template id="assistantMessageTemplate">
+    <article class="message message-assistant">
+      <div class="assistant-avatar" aria-hidden="true">
+        <svg class="icon"><use href="#icon-logo"></use></svg>
+      </div>
+      <div class="assistant-body">
+        <div class="message-meta">
+          <span class="assistant-name">DeepSeek</span>
+          <span class="model-badge"></span>
+          <span class="stopped-badge" hidden>已停止</span>
+          <span class="stream-state" hidden>
+            <span class="thinking-dots"><i></i><i></i><i></i></span>
+            <span class="stream-state-text">正在思考…</span>
+          </span>
+        </div>
+
+        <details class="reasoning-panel" hidden>
+          <summary>
+            <span class="reasoning-title">
+              <svg class="icon"><use href="#icon-spark"></use></svg>
+              <span class="reasoning-label">思考过程</span>
+            </span>
+            <svg class="icon reasoning-chevron"><use href="#icon-chevron"></use></svg>
+          </summary>
+          <div class="reasoning-body"></div>
+        </details>
+
+        <div class="markdown"></div>
+
+        <div class="inline-error" hidden>
+          <span class="error-icon" aria-hidden="true"><svg class="icon"><use href="#icon-alert"></use></svg></span>
+          <div class="error-content">
+            <strong>生成失败</strong>
+            <p class="error-text"></p>
+          </div>
+          <button type="button" class="retry-button" data-action="retry">重试</button>
+        </div>
+
+        <div class="assistant-actions">
+          <button type="button" class="text-action" data-action="copy" title="复制回答">
+            <svg class="icon"><use href="#icon-copy"></use></svg>复制
+          </button>
+          <button type="button" class="text-action" data-action="regenerate" title="重新生成回答">
+            <svg class="icon"><use href="#icon-refresh"></use></svg>重新生成
+          </button>
+          <span class="usage-info"></span>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <template id="quizQuestionTemplate">
+    <article class="quiz-card">
+      <div class="quiz-card-head">
+        <span class="quiz-number"></span>
+        <span class="quiz-type"></span>
+        <span class="quiz-fill-state" hidden></span>
+      </div>
+      <div class="quiz-question-text"></div>
+      <div class="quiz-options"></div>
+      <div class="quiz-text-answer" hidden>
+        <span>AI 建议答案</span>
+        <p></p>
+      </div>
+      <details class="quiz-explanation" hidden>
+        <summary>
+          <span>查看解析</span>
+          <svg class="icon reasoning-chevron"><use href="#icon-chevron"></use></svg>
+        </summary>
+        <div class="quiz-explanation-body"></div>
+      </details>
+      <div class="quiz-card-footer">
+        <button type="button" class="text-action quiz-fill-one" data-quiz-fill>填入这题</button>
+      </div>
+    </article>
+  </template>
+
+  <dialog id="settingsDialog" class="settings-dialog" aria-labelledby="settingsTitle">
+    <div class="dialog-layout">
+      <div class="dialog-head">
+        <div>
+          <p class="eyebrow">CONNECTION</p>
+          <h2 id="settingsTitle">连接 DeepSeek</h2>
+        </div>
+        <button type="button" id="settingsCloseBtn" class="icon-button" title="关闭设置" aria-label="关闭设置">
+          <svg class="icon"><use href="#icon-close"></use></svg>
+        </button>
+      </div>
+
+      <form id="settingsForm" class="settings-form" novalidate>
+        <div class="dialog-body">
+          <section class="settings-section">
+            <div class="section-heading">
+              <h3>API 访问</h3>
+              <span class="secure-badge"><svg class="icon"><use href="#icon-shield"></use></svg>仅保存在本机</span>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="apiKeyInput">API Key</label>
+              <span class="secret-wrap">
+                <input id="apiKeyInput" type="password" placeholder="sk-..." autocomplete="off" spellcheck="false">
+                <button type="button" id="toggleKeyBtn" class="secret-toggle" title="显示密钥" aria-label="显示或隐藏 API Key">
+                  <svg class="icon"><use href="#icon-eye"></use></svg>
+                </button>
+              </span>
+              <span class="field-help">在 platform.deepseek.com 创建。密钥只会发送到上面的 API 地址。</span>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="baseUrlInput">API 地址</label>
+              <input id="baseUrlInput" type="text" placeholder="https://api.deepseek.com" autocomplete="off" spellcheck="false">
+              <span class="field-help">兼容 OpenAI 格式。一般保持默认；自定义域名会请求对应访问权限。</span>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="modelInput">模型</label>
+              <input id="modelInput" type="text" list="modelSuggestions" placeholder="deepseek-flash" autocomplete="off" spellcheck="false">
+              <datalist id="modelSuggestions">
+                <option value="deepseek-flash">DeepSeek Flash</option>
+                <option value="deepseek-v4-pro">DeepSeek V4 Pro</option>
+              </datalist>
+              <span class="field-help">默认为 DeepSeek Flash；需要更强能力时可选择 V4 Pro。</span>
+            </div>
+          </section>
+
+          <section class="settings-section">
+            <div class="section-heading">
+              <h3>对话偏好</h3>
+            </div>
+            <div class="field">
+              <label class="field-label" for="systemPromptInput">系统提示词 <span class="optional">可选</span></label>
+              <textarea id="systemPromptInput" rows="3" placeholder="例如：请始终使用简体中文，回答尽量简洁。" spellcheck="false"></textarea>
+              <span class="field-help">会附加在每次对话的开头，用来设定回答风格。</span>
+            </div>
+          </section>
+
+          <div id="testResult" class="test-result" role="status" hidden></div>
+        </div>
+
+        <div class="dialog-footer">
+          <button type="button" id="testBtn" class="secondary-button">
+            <svg class="icon"><use href="#icon-refresh"></use></svg>
+            <span id="testBtnLabel">测试连接</span>
+          </button>
+          <button type="submit" id="saveSettingsBtn" class="primary-button">保存设置</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog id="quizDialog" class="settings-dialog quiz-dialog" aria-labelledby="quizTitle">
+    <div class="quiz-layout">
+      <div class="dialog-head">
+        <div>
+          <p class="eyebrow">PRACTICE ASSISTANT</p>
+          <h2 id="quizTitle">识别并答题</h2>
+        </div>
+        <div class="quiz-head-actions">
+          <button type="button" id="quizRescanBtn" class="icon-button" title="重新识别页面" aria-label="重新识别页面" hidden>
+            <svg class="icon"><use href="#icon-refresh"></use></svg>
+          </button>
+          <button type="button" id="quizCloseBtn" class="icon-button" title="关闭答题助手" aria-label="关闭答题助手">
+            <svg class="icon"><use href="#icon-close"></use></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="quiz-source-bar">
+        <span class="quiz-source-icon" aria-hidden="true"><svg class="icon"><use href="#icon-scan"></use></svg></span>
+        <span class="quiz-source-copy">
+          <strong id="quizSourceTitle">当前页面</strong>
+          <span id="quizSourceMeta">正在准备识别…</span>
+        </span>
+        <span id="quizSourceBadge" class="quiz-source-badge" hidden>练习模式</span>
+      </div>
+
+      <div id="quizBody" class="quiz-body">
+        <div id="quizLoading" class="quiz-loading">
+          <div class="quiz-loading-visual" aria-hidden="true">
+            <span class="quiz-scan-ring"></span>
+            <span class="quiz-scan-core"><svg class="icon"><use href="#icon-spark"></use></svg></span>
+          </div>
+          <strong id="quizLoadingTitle">正在识别页面题目</strong>
+          <p id="quizLoadingText">读取题干、选项和输入控件…</p>
+          <div class="quiz-progress"><span></span></div>
+        </div>
+
+        <div id="quizError" class="quiz-error" hidden>
+          <span class="quiz-error-icon" aria-hidden="true"><svg class="icon"><use href="#icon-alert"></use></svg></span>
+          <strong id="quizErrorTitle">没有识别到题目</strong>
+          <p id="quizErrorText"></p>
+        </div>
+
+        <div id="quizResults" class="quiz-results" hidden></div>
+      </div>
+
+      <div id="quizNotice" class="quiz-notice" role="status" hidden></div>
+
+      <div class="quiz-footer">
+        <span class="quiz-safe"><svg class="icon"><use href="#icon-shield"></use></svg>仅填入，不自动提交</span>
+        <div class="quiz-footer-actions">
+          <button type="button" id="quizAutoStopBtn" class="secondary-button" hidden>停止自动</button>
+          <button type="button" id="quizRetryBtn" class="secondary-button" hidden>重新识别</button>
+          <button type="button" id="quizFillAllBtn" class="primary-button" disabled>全部填入</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden>
+    <svg class="icon toast-icon"><use href="#icon-check"></use></svg>
+    <span id="toastText"></span>
+  </div>
+
+  <script src="lib/markdown.js"></script>
+  <script src="lib/deepseek.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "DeepSeek 实时助手",
+  "short_name": "DeepSeek 助手",
+  "version": "1.6.0",
+  "description": "在 Edge 侧边栏中调用 DeepSeek API 实时对话，支持划词、网页总结（含可访问 iframe）、图片提问，以及识别练习页面（含跨域 iframe、自定义选项组件）题目并填入答案，支持自动逐题填入并进入下一题。",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "sidePanel",
+    "storage",
+    "contextMenus",
+    "scripting",
+    "webNavigation"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "打开 DeepSeek 实时助手",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
